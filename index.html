@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jim's Gym — demo prezentacijska stranica za modernu teretanu." />
+  <title>Jim's Gym | Treniraj pametnije</title>
+  <style>
+    :root {
+      --bg: #f5f6f2;
+      --surface: #ffffff;
+      --surface-2: #eef1eb;
+      --text: #17211c;
+      --muted: #6b746f;
+      --line: rgba(23, 33, 28, 0.10);
+      --brand: #4f7d62;
+      --brand-dark: #315440;
+      --brand-soft: #dce9df;
+      --warning: #d59c42;
+      --shadow: 0 18px 55px rgba(37, 52, 44, 0.10);
+      --radius: 28px;
+      --radius-sm: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 7% 4%, rgba(79,125,98,.10), transparent 23rem),
+        radial-gradient(circle at 94% 22%, rgba(79,125,98,.08), transparent 20rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img { display:block; max-width:100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .section-tight { padding: 72px 0; }
+
+    .eyebrow {
+      display: inline-flex; align-items:center; gap:8px;
+      padding: 8px 12px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(255,255,255,.70);
+      color:var(--brand-dark); font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    }
+    .eyebrow::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 5px rgba(79,125,98,.11); }
+    .section-head { max-width: 760px; margin-bottom: 42px; }
+    .section-head h2 { margin:14px 0 12px; font-size: clamp(34px, 5vw, 58px); line-height: .98; letter-spacing:-.045em; }
+    .section-head p { margin:0; color:var(--muted); font-size:18px; }
+
+    .nav-shell {
+      position: sticky; top: 0; z-index: 50;
+      padding: 14px 0;
+      background: linear-gradient(to bottom, rgba(245,246,242,.96), rgba(245,246,242,.78), transparent);
+      backdrop-filter: blur(16px);
+    }
+    nav {
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      min-height: 66px; padding: 10px 12px 10px 18px;
+      border-radius: 22px; background:rgba(255,255,255,.88); border:1px solid rgba(23,33,28,.08); box-shadow:0 8px 30px rgba(28,42,34,.06);
+    }
+    .logo { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:-.04em; font-size:21px; }
+    .logo-mark {
+      width:40px; height:40px; border-radius:14px; background:var(--text); color:white;
+      display:grid; place-items:center; font-weight:1000; transform:rotate(-4deg);
+    }
+    .nav-links { display:flex; gap:26px; align-items:center; color:#455049; font-size:14px; font-weight:700; }
+    .nav-links a { transition:.2s; }
+    .nav-links a:hover { color:var(--brand); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+
+    .btn {
+      border:0; border-radius:14px; padding:13px 18px; font-weight:800; transition:.2s ease;
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    }
+    .btn-primary { background:var(--text); color:white; box-shadow:0 10px 24px rgba(23,33,28,.15); }
+    .btn-primary:hover { transform:translateY(-2px); background:var(--brand-dark); }
+    .btn-soft { background:var(--surface-2); color:var(--text); }
+    .btn-soft:hover { background:var(--brand-soft); }
+    .btn-white { background:white; color:var(--text); }
+    .btn-sm { padding:10px 14px; border-radius:12px; font-size:13px; }
+
+    .hero { padding: 28px 0 72px; }
+    .hero-card {
+      min-height: 710px; border-radius:36px; overflow:hidden; position:relative; box-shadow: var(--shadow);
+      background-image:
+        linear-gradient(90deg, rgba(10,18,14,.88) 0%, rgba(10,18,14,.70) 38%, rgba(10,18,14,.28) 73%, rgba(10,18,14,.15) 100%),
+        url('https://images.unsplash.com/photo-1778828494365-c798ff9cce2c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000');
+      background-size: cover; background-position:center;
+    }
+    .hero-card::after {
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(7,13,10,.56)); pointer-events:none;
+    }
+    .hero-content { position:relative; z-index:2; min-height:710px; padding:70px; display:flex; flex-direction:column; justify-content:space-between; color:white; }
+    .hero-main { max-width: 690px; }
+    .hero-kicker { display:inline-flex; gap:10px; align-items:center; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px); font-size:13px; font-weight:800; }
+    .hero-kicker span { width:8px; height:8px; border-radius:50%; background:#8fc6a1; box-shadow:0 0 0 5px rgba(143,198,161,.16); }
+    .hero h1 { margin:23px 0 18px; max-width:650px; font-size:clamp(58px, 8vw, 105px); line-height:.84; letter-spacing:-.067em; }
+    .hero h1 i { font-style:normal; color:#bfe1c9; }
+    .hero p { margin:0 0 30px; max-width:600px; color:rgba(255,255,255,.78); font-size:18px; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-bottom { display:flex; justify-content:space-between; gap:20px; align-items:end; }
+    .hero-note { max-width:430px; color:rgba(255,255,255,.70); font-size:13px; }
+    .hero-stats { display:flex; gap:12px; }
+    .stat-pill { min-width:120px; padding:14px 16px; border-radius:18px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(9px); }
+    .stat-pill strong { display:block; font-size:23px; }
+    .stat-pill span { color:rgba(255,255,255,.66); font-size:12px; }
+
+    .quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:-28px; position:relative; z-index:5; }
+    .quick-card { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:23px; box-shadow:0 10px 30px rgba(31,45,38,.06); }
+    .quick-card .icon { width:42px; height:42px; border-radius:14px; background:var(--brand-soft); color:var(--brand-dark); display:grid; place-items:center; margin-bottom:20px; font-size:18px; }
+    .quick-card strong { display:block; margin-bottom:4px; }
+    .quick-card span { color:var(--muted); font-size:13px; }
+
+    /* MUSCLE EXPLORER */
+    .muscle-shell { display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:stretch; }
+    .body-card, .exercise-panel { border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); box-shadow:0 12px 40px rgba(25,39,31,.06); }
+    .body-card { padding:30px; position:relative; overflow:hidden; min-height:620px; }
+    .body-card::before { content:""; position:absolute; inset:auto -80px -80px auto; width:280px; height:280px; border-radius:50%; background:var(--brand-soft); filter:blur(2px); opacity:.75; }
+    .body-top { display:flex; justify-content:space-between; gap:18px; align-items:start; position:relative; z-index:2; }
+    .body-top h3 { margin:0; font-size:24px; letter-spacing:-.03em; }
+    .body-top p { margin:5px 0 0; color:var(--muted); font-size:14px; }
+    .body-badge { font-size:12px; font-weight:800; background:var(--surface-2); padding:9px 11px; border-radius:999px; white-space:nowrap; }
+    .body-stage { position:relative; height:480px; margin-top:20px; }
+    .silhouette { position:absolute; left:50%; top:8px; transform:translateX(-50%); width:250px; height:450px; opacity:.96; }
+    .hotspot {
+      position:absolute; z-index:4; border:1px solid rgba(49,84,64,.16); background:rgba(255,255,255,.92); color:var(--brand-dark); border-radius:999px;
+      padding:10px 12px; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(33,52,41,.10); transition:.2s;
+    }
+    .hotspot:hover, .hotspot.active { background:var(--brand-dark); color:white; transform:scale(1.05); }
+    .hs-chest { top:103px; right:8%; }
+    .hs-back { top:160px; left:5%; }
+    .hs-shoulders { top:65px; left:6%; }
+    .hs-arms { top:205px; right:2%; }
+    .hs-core { top:242px; left:3%; }
+    .hs-legs { top:350px; right:5%; }
+
+    .exercise-panel { padding:32px; display:flex; flex-direction:column; }
+    .exercise-title-row { display:flex; justify-content:space-between; gap:20px; align-items:start; border-bottom:1px solid var(--line); padding-bottom:22px; }
+    .exercise-title-row h3 { margin:0 0 5px; font-size:31px; letter-spacing:-.04em; }
+    .exercise-title-row p { margin:0; color:var(--muted); font-size:14px; }
+    .muscle-icon { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-dark); font-size:25px; flex:0 0 auto; }
+    .exercise-list { display:grid; gap:13px; margin-top:22px; }
+    .exercise-item { display:grid; grid-template-columns:50px 1fr auto; gap:15px; align-items:center; padding:15px; border:1px solid var(--line); border-radius:18px; transition:.2s; }
+    .exercise-item:hover { transform:translateX(4px); background:#fafbf9; border-color:rgba(79,125,98,.28); }
+    .exercise-num { width:45px; height:45px; border-radius:14px; display:grid; place-items:center; background:var(--text); color:white; font-weight:900; }
+    .exercise-item h4 { margin:0 0 3px; font-size:16px; }
+    .exercise-meta { color:var(--muted); font-size:12px; }
+    .youtube-link { padding:9px 12px; border-radius:11px; background:#f0f2ef; font-weight:800; font-size:12px; transition:.2s; }
+    .youtube-link:hover { background:#e6ede8; color:var(--brand-dark); }
+    .exercise-tip { margin-top:auto; padding:18px; border-radius:18px; background:var(--surface-2); color:#4d5851; font-size:13px; }
+    .exercise-tip strong { color:var(--text); }
+
+    /* TRAINERS */
+    .trainer-stage { position:relative; min-height:640px; }
+    .trainer-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; transition:.35s ease; }
+    .trainer-card {
+      min-height:570px; border-radius:30px; overflow:hidden; position:relative; background:#1d2722; border:1px solid rgba(255,255,255,.06); transition:.35s ease; box-shadow:0 16px 50px rgba(28,39,33,.10);
+    }
+    .trainer-card img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; filter:saturate(.78) contrast(.96); transition:.4s ease; }
+    .trainer-card::before { content:""; position:absolute; z-index:1; inset:0; background:linear-gradient(180deg, transparent 42%, rgba(10,16,13,.84)); }
+    .trainer-card:hover img { transform:scale(1.025); }
+    .trainer-card-content { position:absolute; z-index:2; left:24px; right:24px; bottom:24px; color:white; }
+    .trainer-card-content span { color:#cce3d3; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .trainer-card-content h3 { margin:6px 0 14px; font-size:31px; letter-spacing:-.04em; }
+    .trainer-select { width:100%; background:rgba(255,255,255,.94); color:var(--text); border:0; border-radius:14px; padding:13px; font-weight:900; }
+
+    .trainer-detail {
+      display:none; grid-template-columns:.82fr 1.18fr; gap:24px; min-height:620px;
+      opacity:0; transform:translateY(10px); transition:.3s ease;
+    }
+    .trainer-stage.detail-open .trainer-grid { display:none; }
+    .trainer-stage.detail-open .trainer-detail { display:grid; animation:detailIn .38s ease forwards; }
+    @keyframes detailIn { to { opacity:1; transform:none; } }
+    .selected-trainer-visual { border-radius:30px; min-height:620px; overflow:hidden; position:relative; background:#18221d; }
+    .selected-trainer-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .selected-trainer-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(12,18,15,.78)); }
+    .selected-badge { position:absolute; left:20px; bottom:20px; z-index:3; padding:11px 13px; border-radius:14px; background:rgba(255,255,255,.92); font-size:12px; font-weight:900; }
+    .trainer-info { background:var(--surface); border:1px solid var(--line); border-radius:30px; padding:34px; display:flex; flex-direction:column; }
+    .trainer-info-top { display:flex; justify-content:space-between; gap:18px; align-items:start; }
+    .trainer-info h3 { margin:4px 0 4px; font-size:42px; letter-spacing:-.05em; line-height:1; }
+    .trainer-info .role { color:var(--muted); }
+    .close-detail { border:0; width:42px; height:42px; border-radius:13px; background:var(--surface-2); font-size:20px; }
+    .trainer-price { margin:27px 0; padding:21px; border-radius:20px; background:var(--text); color:white; display:flex; justify-content:space-between; gap:20px; align-items:end; }
+    .trainer-price strong { font-size:30px; }
+    .trainer-price span { color:rgba(255,255,255,.67); font-size:12px; }
+    .specialties { display:flex; flex-wrap:wrap; gap:9px; }
+    .chip { padding:9px 12px; border-radius:999px; background:var(--brand-soft); color:var(--brand-dark); font-weight:800; font-size:12px; }
+    .trainer-facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+    .fact { padding:16px; border:1px solid var(--line); border-radius:17px; }
+    .fact span { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; font-weight:900; letter-spacing:.06em; }
+    .fact strong { display:block; margin-top:4px; font-size:15px; }
+    .trainer-about { color:var(--muted); font-size:14px; }
+    .trainer-actions { display:flex; gap:10px; margin-top:auto; padding-top:22px; }
+
+    /* MEMBERSHIP */
+    .membership-wrap { background:#142019; color:white; border-radius:34px; padding:42px; overflow:hidden; position:relative; }
+    .membership-wrap::before { content:""; position:absolute; width:430px; height:430px; border-radius:50%; background:rgba(134,188,153,.13); right:-130px; top:-180px; }
+    .membership-grid { display:grid; grid-template-columns:.92fr 1.08fr; gap:38px; position:relative; z-index:2; align-items:center; }
+    .membership-copy h2 { margin:12px 0 16px; font-size:clamp(36px,5vw,62px); letter-spacing:-.055em; line-height:.95; }
+    .membership-copy p { color:rgba(255,255,255,.67); max-width:510px; }
+    .future-list { display:grid; gap:11px; margin-top:26px; }
+    .future-list div { display:flex; gap:12px; align-items:center; color:rgba(255,255,255,.80); font-size:14px; }
+    .future-list b { width:27px; height:27px; border-radius:9px; display:grid; place-items:center; background:rgba(255,255,255,.10); color:#bfe1c9; }
+    .member-card { background:#f8faf7; color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
+    .member-card-top { display:flex; justify-content:space-between; gap:15px; align-items:center; padding-bottom:19px; border-bottom:1px solid var(--line); }
+    .member-profile { display:flex; gap:12px; align-items:center; }
+    .avatar { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:var(--brand-dark); color:white; font-weight:900; }
+    .member-profile strong { display:block; }
+    .member-profile span { display:block; color:var(--muted); font-size:12px; }
+    .status { padding:8px 10px; border-radius:999px; background:#dcefe2; color:#2f6945; font-weight:900; font-size:11px; }
+    .expire { padding:25px 0 18px; }
+    .expire small { color:var(--muted); font-weight:800; }
+    .expire-num { display:flex; align-items:end; gap:9px; margin-top:6px; }
+    .expire-num strong { font-size:56px; line-height:.9; letter-spacing:-.055em; }
+    .expire-num span { color:var(--muted); margin-bottom:5px; }
+    .progress { height:10px; background:#e3e7e2; border-radius:999px; overflow:hidden; }
+    .progress > div { width:61%; height:100%; background:var(--brand); border-radius:inherit; }
+    .member-mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+    .member-mini { background:#edf1ed; padding:14px; border-radius:15px; }
+    .member-mini small { color:var(--muted); }
+    .member-mini strong { display:block; margin-top:4px; }
+    .demo-note { margin-top:14px; color:#768078; font-size:11px; }
+
+    /* PRICING */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .price-card { border-radius:27px; background:var(--surface); border:1px solid var(--line); padding:28px; position:relative; overflow:hidden; }
+    .price-card.featured { background:var(--brand-dark); color:white; transform:translateY(-10px); box-shadow:0 20px 50px rgba(49,84,64,.18); }
+    .popular { position:absolute; right:18px; top:18px; font-size:11px; font-weight:900; padding:8px 10px; border-radius:999px; background:#d8eadc; color:#2a5a3c; }
+    .price-card h3 { margin:0 0 7px; font-size:22px; }
+    .price-card p { margin:0; color:var(--muted); font-size:13px; }
+    .price-card.featured p { color:rgba(255,255,255,.64); }
+    .price-big { display:flex; gap:7px; align-items:end; margin:30px 0; }
+    .price-big strong { font-size:50px; letter-spacing:-.055em; line-height:.9; }
+    .price-big span { color:var(--muted); }
+    .price-card.featured .price-big span { color:rgba(255,255,255,.60); }
+    .benefits { display:grid; gap:12px; margin:0 0 28px; padding:0; list-style:none; font-size:13px; }
+    .benefits li { display:flex; gap:10px; align-items:center; }
+    .benefits li::before { content:"✓"; display:grid; place-items:center; width:22px; height:22px; border-radius:8px; background:var(--surface-2); font-weight:900; color:var(--brand-dark); }
+    .featured .benefits li::before { background:rgba(255,255,255,.12); color:#c5e2cf; }
+
+    /* GALLERY + LOCATION */
+    .gallery-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:16px; }
+    .gallery-main, .gallery-stack > div { border-radius:25px; overflow:hidden; position:relative; min-height:300px; }
+    .gallery-main { min-height:616px; }
+    .gallery-stack { display:grid; gap:16px; }
+    .gallery-main img, .gallery-stack img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+    .gallery-caption { position:absolute; left:18px; bottom:18px; background:rgba(255,255,255,.91); padding:11px 13px; border-radius:13px; font-size:12px; font-weight:900; backdrop-filter:blur(8px); }
+    .gallery-gradient { position:absolute; inset:0; background:linear-gradient(135deg,#dfe8df,#9fb9a6); display:flex; align-items:end; padding:24px; }
+    .gallery-gradient strong { font-size:30px; max-width:260px; letter-spacing:-.04em; line-height:1; color:#274133; }
+
+    .location-grid { display:grid; grid-template-columns:.78fr 1.22fr; gap:22px; }
+    .contact-card { background:var(--surface); border:1px solid var(--line); border-radius:28px; padding:30px; }
+    .contact-card h3 { margin:0 0 20px; font-size:29px; letter-spacing:-.04em; }
+    .contact-list { display:grid; gap:14px; }
+    .contact-row { display:grid; grid-template-columns:42px 1fr; gap:12px; align-items:center; padding:13px; border-radius:16px; background:#f5f7f3; }
+    .contact-row .ci { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:white; box-shadow:0 6px 14px rgba(28,42,34,.06); }
+    .contact-row small { display:block; color:var(--muted); }
+    .contact-row strong { display:block; margin-top:2px; font-size:14px; }
+    .map-card { border-radius:28px; overflow:hidden; border:1px solid var(--line); min-height:510px; background:#d9dfda; }
+    .map-card iframe { border:0; width:100%; height:100%; min-height:510px; filter:saturate(.72) contrast(.96); }
+
+    footer { padding:38px 0 48px; }
+    .footer-line { border-top:1px solid var(--line); padding-top:24px; display:flex; justify-content:space-between; gap:20px; color:var(--muted); font-size:12px; }
+    .footer-links { display:flex; gap:16px; flex-wrap:wrap; }
+
+    .menu-btn { display:none; border:0; width:42px; height:42px; border-radius:12px; background:var(--surface-2); }
+    .mobile-menu { display:none; }
+
+    @media (max-width: 980px) {
+      .nav-links { display:none; }
+      .menu-btn { display:grid; place-items:center; }
+      .quick-grid { grid-template-columns:1fr 1fr; }
+      .muscle-shell, .membership-grid, .location-grid { grid-template-columns:1fr; }
+      .trainer-detail { grid-template-columns:1fr; }
+      .selected-trainer-visual { min-height:520px; }
+      .pricing-grid { grid-template-columns:1fr; }
+      .price-card.featured { transform:none; }
+      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-main { min-height:430px; }
+      .hero-content { padding:45px; }
+      .hero-bottom { flex-direction:column; align-items:start; }
+      .hero-stats { width:100%; }
+      .stat-pill { flex:1; }
+      .mobile-menu.open { display:grid; gap:8px; position:absolute; top:86px; left:20px; right:20px; padding:14px; border-radius:18px; background:white; box-shadow:var(--shadow); border:1px solid var(--line); }
+      .mobile-menu a { padding:11px 12px; border-radius:12px; background:#f6f7f4; font-weight:800; font-size:14px; }
+    }
+    @media (max-width: 700px) {
+      .container { width:min(100% - 24px, 1180px); }
+      .section { padding:72px 0; }
+      .hero { padding-top:8px; }
+      .hero-card, .hero-content { min-height:670px; }
+      .hero-content { padding:34px 24px; }
+      .hero h1 { font-size:clamp(54px,17vw,82px); }
+      .hero-stats { flex-direction:column; }
+      .stat-pill { min-width:0; width:100%; }
+      .quick-grid { grid-template-columns:1fr; margin-top:14px; }
+      .body-card, .exercise-panel { padding:22px; }
+      .body-stage { transform:scale(.92); transform-origin:center top; margin-bottom:-30px; }
+      .exercise-item { grid-template-columns:45px 1fr; }
+      .youtube-link { grid-column:2; width:max-content; }
+      .trainer-grid { grid-template-columns:1fr; }
+      .trainer-card { min-height:520px; }
+      .trainer-info h3 { font-size:34px; }
+      .trainer-facts { grid-template-columns:1fr; }
+      .membership-wrap { padding:28px 22px; }
+      .member-mini-grid { grid-template-columns:1fr; }
+      .gallery-main { min-height:350px; }
+      .footer-line { flex-direction:column; }
+      .nav-actions .btn { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <div class="container" style="position:relative">
+      <nav>
+        <a class="logo" href="#top" aria-label="Jim's Gym početna">
+          <span class="logo-mark">JG</span>
+          <span>Jim's Gym</span>
+        </a>
+        <div class="nav-links">
+          <a href="#vjezbe">Vježbe</a>
+          <a href="#treneri">Treneri</a>
+          <a href="#clanarine">Članarine</a>
+          <a href="#profil">Moj profil</a>
+          <a href="#lokacija">Kontakt</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="#clanarine">Postani član</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Otvori meni">☰</button>
+        </div>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#vjezbe">Vježbe</a>
+        <a href="#treneri">Treneri</a>
+        <a href="#clanarine">Članarine</a>
+        <a href="#profil">Moj profil</a>
+        <a href="#lokacija">Kontakt</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-main">
+              <div class="hero-kicker"><span></span> Tuzla • otvoreno svaki dan</div>
+              <h1>Jači. <i>Pametniji.</i> Svaki dan.</h1>
+              <p>Moderni prostor za trening, jasni planovi vježbi i trener koji odgovara baš tvom cilju — bez komplikovanja.</p>
+              <div class="hero-buttons">
+                <a href="#vjezbe" class="btn btn-white">Izaberi mišić →</a>
+                <a href="#treneri" class="btn" style="background:rgba(255,255,255,.11);color:white;border:1px solid rgba(255,255,255,.16)">Naši treneri</a>
+              </div>
+            </div>
+            <div class="hero-bottom">
+              <div class="hero-note">Demo prezentacijska stranica. Svi podaci, cijene, članovi i kontakt informacije su izmišljeni.</div>
+              <div class="hero-stats">
+                <div class="stat-pill"><strong>700 m²</strong><span>prostora za trening</span></div>
+                <div class="stat-pill"><strong>06–23h</strong><span>svaki dan</span></div>
+                <div class="stat-pill"><strong>2</strong><span>personalna trenera</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card"><div class="icon">⌁</div><strong>Strength zona</strong><span>Slobodni tegovi, rackovi i osnovne sprave.</span></div>
+          <div class="quick-card"><div class="icon">↯</div><strong>Cardio & kondicija</strong><span>Trake, bicikla i funkcionalni dio.</span></div>
+          <div class="quick-card"><div class="icon">◉</div><strong>Personalni trening</strong><span>Odaberi trenera prema svom cilju.</span></div>
+          <div class="quick-card"><div class="icon">✓</div><strong>Moj Jim's</strong><span>Kasnije: članarina, ulasci i profil člana.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vjezbe">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pametan početak</span>
+          <h2>Šta treniraš danas?</h2>
+          <p>Odaberi mišićnu grupu i stranica će ti odmah ponuditi nekoliko osnovnih vježbi, serije i direktnu YouTube pretragu.</p>
+        </div>
+
+        <div class="muscle-shell">
+          <div class="body-card">
+            <div class="body-top">
+              <div><h3>Mapa tijela</h3><p>Klikni na grupu mišića.</p></div>
+              <span class="body-badge">6 grupa</span>
+            </div>
+            <div class="body-stage">
+              <svg class="silhouette" viewBox="0 0 240 460" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bodyGradient" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#b8c9bd"/>
+                    <stop offset="1" stop-color="#7d9987"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="120" cy="45" r="31" fill="url(#bodyGradient)"/>
+                <path d="M96 79 C80 86,70 104,72 128 L82 229 C84 244,91 258,99 270 L95 426 C95 444,108 451,118 440 L123 288 L128 440 C139 452,152 444,151 426 L145 270 C153 257,160 242,162 227 L169 128 C171 104,160 87,144 79 Z" fill="url(#bodyGradient)"/>
+                <path d="M78 98 C62 105,52 123,48 149 L28 250 C25 267,34 274,43 264 L68 176 L85 114 Z" fill="url(#bodyGradient)"/>
+                <path d="M162 98 C178 105,188 123,192 149 L212 250 C215 267,206 274,197 264 L172 176 L155 114 Z" fill="url(#bodyGradient)"/>
+                <ellipse cx="103" cy="128" rx="19" ry="24" fill="#547963" opacity=".48"/>
+                <ellipse cx="137" cy="128" rx="19" ry="24" fill="#547963" opacity=".48"/>
+                <rect x="104" y="157" width="32" height="82" rx="15" fill="#547963" opacity=".34"/>
+                <ellipse cx="91" cy="97" rx="17" ry="11" fill="#547963" opacity=".34"/>
+                <ellipse cx="149" cy="97" rx="17" ry="11" fill="#547963" opacity=".34"/>
+                <path d="M94 281 Q109 269 120 281 Q131 269 146 281 L142 350 Q132 367 121 350 Q108 367 99 350 Z" fill="#547963" opacity=".33"/>
+              </svg>
+              <button class="hotspot hs-shoulders" data-muscle="shoulders">Ramena</button>
+              <button class="hotspot hs-chest active" data-muscle="chest">Prsa</button>
+              <button class="hotspot hs-back" data-muscle="back">Leđa</button>
+              <button class="hotspot hs-arms" data-muscle="arms">Ruke</button>
+              <button class="hotspot hs-core" data-muscle="core">Core</button>
+              <button class="hotspot hs-legs" data-muscle="legs">Noge</button>
+            </div>
+          </div>
+
+          <div class="exercise-panel">
+            <div class="exercise-title-row">
+              <div>
+                <h3 id="muscleTitle">Prsa</h3>
+                <p id="muscleDesc">Osnovni pokreti za snagu i rast prsnih mišića.</p>
+              </div>
+              <div class="muscle-icon" id="muscleIcon">◒</div>
+            </div>
+            <div class="exercise-list" id="exerciseList"></div>
+            <div class="exercise-tip" id="exerciseTip"><strong>Savjet:</strong> Prvo nauči tehniku sa manjom kilažom, pa tek onda progresivno dodaji opterećenje.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="treneri" style="background:rgba(255,255,255,.44); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Personalni trening</span>
+          <h2>Izaberi trenera prema svom cilju.</h2>
+          <p>Klik na trenera otvara njegov profil: cijenu, fokus, dostupnost i kontakt. Ovo je zamišljeno baš kao dio koji bi klijent mogao imati na svojoj stranici.</p>
+        </div>
+
+        <div class="trainer-stage" id="trainerStage">
+          <div class="trainer-grid">
+            <article class="trainer-card">
+              <img src="https://images.unsplash.com/photo-1711006366881-5076ba350008?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Demo personalni trener Adin" />
+              <div class="trainer-card-content">
+                <span>Strength & hipertrofija</span>
+                <h3>Adin Kovač</h3>
+                <button class="trainer-select" data-trainer="adin">Pogledaj profil →</button>
+              </div>
+            </article>
+            <article class="trainer-card">
+              <img src="https://images.unsplash.com/photo-1769196716871-39a0712fb037?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Demo personalna trenerica Lana" />
+              <div class="trainer-card-content">
+                <span>Eksplozivnost & kondicija</span>
+                <h3>Lana Hadžić</h3>
+                <button class="trainer-select" data-trainer="lana">Pogledaj profil →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="trainer-detail" id="trainerDetail">
+            <div class="selected-trainer-visual">
+              <img id="selectedTrainerImg" alt="Odabrani trener" />
+              <div class="selected-badge" id="selectedTrainerBadge">Personalni trener</div>
+            </div>
+            <div class="trainer-info">
+              <div class="trainer-info-top">
+                <div>
+                  <span class="eyebrow">Odabrani trener</span>
+                  <h3 id="selectedTrainerName">Adin Kovač</h3>
+                  <div class="role" id="selectedTrainerRole">Strength & hipertrofija</div>
+                </div>
+                <button class="close-detail" id="closeTrainer" aria-label="Zatvori profil">×</button>
+              </div>
+              <div class="trainer-price">
+                <div><span>Personalni trening</span><br><strong id="selectedTrainerPrice">25 KM</strong></div>
+                <span id="selectedTrainerPackage">po treningu • paket 8 = 180 KM</span>
+              </div>
+              <div class="specialties" id="selectedTrainerSpecialties"></div>
+              <div class="trainer-facts">
+                <div class="fact"><span>Telefon</span><strong id="selectedTrainerPhone">+387 61 555 014</strong></div>
+                <div class="fact"><span>Dostupnost</span><strong id="selectedTrainerHours">Pon–Sub • 08–20h</strong></div>
+                <div class="fact"><span>Iskustvo</span><strong id="selectedTrainerExperience">7 godina</strong></div>
+                <div class="fact"><span>Najbolje za</span><strong id="selectedTrainerBest">Mišićna masa</strong></div>
+              </div>
+              <p class="trainer-about" id="selectedTrainerAbout">Fokus na osnovne pokrete, progresivno opterećenje i plan koji je realno održiv uz posao ili fakultet.</p>
+              <div class="trainer-actions">
+                <a class="btn btn-primary" id="trainerCall" href="tel:+38761555014">Pozovi trenera</a>
+                <button class="btn btn-soft" id="switchTrainer">Pogledaj drugog</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="container">
+        <div class="membership-wrap">
+          <div class="membership-grid">
+            <div class="membership-copy">
+              <span class="eyebrow" style="background:rgba(255,255,255,.08);color:#d6eadc;border-color:rgba(255,255,255,.10)">Spremno za bazu kasnije</span>
+              <h2>Moj Jim's — sve o članarini na jednom mjestu.</h2>
+              <p>Ovaj dio trenutno samo pokazuje kako bi izgledao članski profil. Kasnije ga možemo spojiti na Firebase ili drugu bazu tako da svaki član vidi samo svoje podatke.</p>
+              <div class="future-list">
+                <div><b>✓</b> datum isteka članarine</div>
+                <div><b>✓</b> status članarine i preostali dani</div>
+                <div><b>✓</b> posljednji ulazak i istorija dolazaka</div>
+                <div><b>✓</b> admin može produžiti ili mijenjati članstvo</div>
+              </div>
+            </div>
+            <div class="member-card">
+              <div class="member-card-top">
+                <div class="member-profile"><div class="avatar">AK</div><div><strong>Amar Karić</strong><span>Član #JG-2048</span></div></div>
+                <span class="status">AKTIVNA</span>
+              </div>
+              <div class="expire">
+                <small>Do isteka članarine</small>
+                <div class="expire-num"><strong>18</strong><span>dana</span></div>
+              </div>
+              <div class="progress"><div></div></div>
+              <div class="member-mini-grid">
+                <div class="member-mini"><small>Ističe</small><strong>11.09.2026.</strong></div>
+                <div class="member-mini"><small>Posljednji ulazak</small><strong>Danas • 12:42</strong></div>
+                <div class="member-mini"><small>Paket</small><strong>Mjesečna</strong></div>
+                <div class="member-mini"><small>Ulasci ovaj mjesec</small><strong>14</strong></div>
+              </div>
+              <div class="demo-note">Demo profil — nema stvarne baze niti prijave u ovoj verziji.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clanarine">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cjenik</span>
+          <h2>Jednostavne članarine, bez sitnih slova.</h2>
+          <p>Primjer kako se mogu jasno prikazati cijene i razlike između paketa.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Studentska</h3><p>Za učenike i studente do 26 godina.</p>
+            <div class="price-big"><strong>39</strong><span>KM / mj.</span></div>
+            <ul class="benefits"><li>Neograničen broj dolazaka</li><li>Cardio + strength zona</li><li>Besplatan prvi trening</li></ul>
+            <a href="#lokacija" class="btn btn-soft" style="width:100%">Raspitaj se</a>
+          </div>
+          <div class="price-card featured">
+            <span class="popular">NAJPOPULARNIJE</span>
+            <h3>Standard</h3><p>Za svakodnevni trening bez ograničenja.</p>
+            <div class="price-big"><strong>49</strong><span>KM / mj.</span></div>
+            <ul class="benefits"><li>Neograničen broj dolazaka</li><li>Sve zone teretane</li><li>Osnovni plan treninga</li><li>Popust na personalni trening</li></ul>
+            <a href="#lokacija" class="btn btn-white" style="width:100%">Postani član</a>
+          </div>
+          <div class="price-card">
+            <h3>3 mjeseca</h3><p>Najbolje ako želiš ostati dosljedan.</p>
+            <div class="price-big"><strong>129</strong><span>KM / 3 mj.</span></div>
+            <ul class="benefits"><li>Sve iz Standard paketa</li><li>Ušteda u odnosu na mjesečno</li><li>Jedno mjerenje napretka</li></ul>
+            <a href="#lokacija" class="btn btn-soft" style="width:100%">Raspitaj se</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Prostor</span><h2>Mjesto u koje želiš doći.</h2><p>Čist, moderan i pregledan izgled — dovoljno karaktera, ali bez napornih boja i prenatrpanosti.</p></div>
+        <div class="gallery-grid">
+          <div class="gallery-main">
+            <img src="https://images.unsplash.com/photo-1775993167571-cd1ff4cadada?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Moderan cardio prostor u teretani" />
+            <span class="gallery-caption">Cardio zona</span>
+          </div>
+          <div class="gallery-stack">
+            <div><img src="https://images.unsplash.com/photo-1778828494365-c798ff9cce2c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Strength zona Jim's Gym" /><span class="gallery-caption">Strength zona</span></div>
+            <div><div class="gallery-gradient"><strong>Trening koji se uklapa u tvoj dan.</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lokacija">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Lokacija & kontakt</span><h2>Navrati. Probaj trening. Onda odluči.</h2><p>Svi podaci ispod su demo podaci. Mapa je namjerno postavljena u sredinu Pacifika, kako si tražio.</p></div>
+        <div class="location-grid">
+          <div class="contact-card">
+            <h3>Jim's Gym</h3>
+            <div class="contact-list">
+              <div class="contact-row"><div class="ci">⌖</div><div><small>Adresa</small><strong>Ulica Snage 24, Tuzla</strong></div></div>
+              <div class="contact-row"><div class="ci">☎</div><div><small>Telefon</small><strong>+387 35 555 890</strong></div></div>
+              <div class="contact-row"><div class="ci">✉</div><div><small>Email</small><strong>hello@jimsgym.ba</strong></div></div>
+              <div class="contact-row"><div class="ci">◷</div><div><small>Radno vrijeme</small><strong>Pon–Ned • 06:00–23:00</strong></div></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap">
+              <a class="btn btn-primary" href="tel:+38735555890">Pozovi</a>
+              <a class="btn btn-soft" href="mailto:hello@jimsgym.ba">Pošalji email</a>
+            </div>
+          </div>
+          <div class="map-card">
+            <iframe title="Demo Google mapa — Pacifik" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=0,-160&z=3&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-line">
+        <div>© 2026 Jim's Gym — demo web prezentacija. Svi poslovni podaci su izmišljeni.</div>
+        <div class="footer-links"><a href="https://unsplash.com/photos/modern-gym-interior-with-sleek-equipment-and-lighting-7_Q3kiJ_pZs" target="_blank" rel="noopener">Foto: Unsplash</a><a href="#top">Nazad na vrh ↑</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const muscleData = {
+      chest: {
+        title: 'Prsa', icon: '◒', desc: 'Osnovni pokreti za snagu i rast prsnih mišića.',
+        tip: 'Drži lopatice stabilno i ne forsiraj težinu ako gubiš kontrolu nad pokretom.',
+        exercises: [
+          ['Bench press', '4 serije • 6–10 ponavljanja', 'bench press proper form'],
+          ['Incline dumbbell press', '3 serije • 8–12 ponavljanja', 'incline dumbbell press form'],
+          ['Cable fly', '3 serije • 10–15 ponavljanja', 'cable chest fly proper form']
+        ]
+      },
+      back: {
+        title: 'Leđa', icon: '↔', desc: 'Širina, debljina leđa i bolja kontrola lopatica.',
+        tip: 'Kod povlačenja prvo misli na pokret lopatica, a tek onda na savijanje ruku.',
+        exercises: [
+          ['Lat pulldown', '4 serije • 8–12 ponavljanja', 'lat pulldown proper form'],
+          ['Chest supported row', '3 serije • 8–12 ponavljanja', 'chest supported row form'],
+          ['One-arm cable row', '3 serije • 10–12 po strani', 'single arm cable row form']
+        ]
+      },
+      shoulders: {
+        title: 'Ramena', icon: '△', desc: 'Stabilnija ramena i puniji izgled gornjeg dijela tijela.',
+        tip: 'Bočno podizanje radi kontrolisano; nije potrebno dizati bučicu visoko iznad linije ramena.',
+        exercises: [
+          ['Dumbbell shoulder press', '4 serije • 6–10 ponavljanja', 'dumbbell shoulder press form'],
+          ['Lateral raise', '4 serije • 10–15 ponavljanja', 'dumbbell lateral raise proper form'],
+          ['Reverse pec deck', '3 serije • 12–15 ponavljanja', 'reverse pec deck rear delt']
+        ]
+      },
+      arms: {
+        title: 'Ruke', icon: '⌁', desc: 'Biceps, triceps i podlaktice kroz jednostavne vježbe.',
+        tip: 'Ne ljuljaj tijelo da “ukradeš” ponavljanje — manja kilaža i čist pokret daju bolji rezultat.',
+        exercises: [
+          ['Cable triceps pushdown', '3 serije • 10–15 ponavljanja', 'tricep pushdown proper form'],
+          ['EZ-bar curl', '3 serije • 8–12 ponavljanja', 'ez bar curl proper form'],
+          ['Hammer curl', '3 serije • 10–12 ponavljanja', 'hammer curl proper form']
+        ]
+      },
+      core: {
+        title: 'Core', icon: '▦', desc: 'Stabilnost trupa, kontrola i prijenos snage.',
+        tip: 'Kod core vježbi kvalitet ponavljanja je važniji od brzine. Drži rebra i karlicu pod kontrolom.',
+        exercises: [
+          ['Cable crunch', '3 serije • 10–15 ponavljanja', 'cable crunch proper form'],
+          ['Hanging knee raise', '3 serije • 8–12 ponavljanja', 'hanging knee raise form'],
+          ['Pallof press', '3 serije • 10 po strani', 'pallof press proper form']
+        ]
+      },
+      legs: {
+        title: 'Noge', icon: '⌄', desc: 'Kvadricepsi, zadnja loža, gluteus i snaga donjeg dijela.',
+        tip: 'Dubinu čučnja prilagodi svojoj pokretljivosti i zadrži stopalo stabilno cijelim pokretom.',
+        exercises: [
+          ['Back squat', '4 serije • 5–8 ponavljanja', 'barbell back squat proper form'],
+          ['Romanian deadlift', '3 serije • 8–10 ponavljanja', 'romanian deadlift proper form'],
+          ['Leg press', '3 serije • 10–15 ponavljanja', 'leg press proper form']
+        ]
+      }
+    };
+
+    const muscleTitle = document.getElementById('muscleTitle');
+    const muscleDesc = document.getElementById('muscleDesc');
+    const muscleIcon = document.getElementById('muscleIcon');
+    const exerciseList = document.getElementById('exerciseList');
+    const exerciseTip = document.getElementById('exerciseTip');
+
+    function renderMuscle(key) {
+      const data = muscleData[key];
+      muscleTitle.textContent = data.title;
+      muscleDesc.textContent = data.desc;
+      muscleIcon.textContent = data.icon;
+      exerciseTip.innerHTML = `<strong>Savjet:</strong> ${data.tip}`;
+      exerciseList.innerHTML = data.exercises.map((ex, i) => `
+        <div class="exercise-item">
+          <div class="exercise-num">0${i + 1}</div>
+          <div><h4>${ex[0]}</h4><div class="exercise-meta">${ex[1]}</div></div>
+          <a class="youtube-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex[2])}" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      `).join('');
+      document.querySelectorAll('.hotspot').forEach(btn => btn.classList.toggle('active', btn.dataset.muscle === key));
+    }
+    document.querySelectorAll('.hotspot').forEach(btn => btn.addEventListener('click', () => renderMuscle(btn.dataset.muscle)));
+    renderMuscle('chest');
+
+    const trainers = {
+      adin: {
+        name:'Adin Kovač', role:'Strength & hipertrofija', price:'25 KM', package:'po treningu • paket 8 = 180 KM', phone:'+387 61 555 014', phoneHref:'+38761555014', hours:'Pon–Sub • 08–20h', exp:'7 godina', best:'Mišićna masa', badge:'Strength coach',
+        img:'https://images.unsplash.com/photo-1711006366881-5076ba350008?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+        specialties:['Rast mišića','Snaga','Tehnika osnovnih vježbi','Body recomposition'],
+        about:'Fokus na osnovne pokrete, progresivno opterećenje i plan koji je realno održiv uz posao ili fakultet.'
+      },
+      lana: {
+        name:'Lana Hadžić', role:'Eksplozivnost & kondicija', price:'28 KM', package:'po treningu • paket 8 = 200 KM', phone:'+387 62 555 221', phoneHref:'+38762555221', hours:'Pon–Pet • 07–18h', exp:'6 godina', best:'Kondicija i sport', badge:'Performance coach',
+        img:'https://images.unsplash.com/photo-1769196716871-39a0712fb037?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+        specialties:['Eksplozivnost','Kondicija','Mobilnost','Povratak sportu'],
+        about:'Dinamični treninzi sa naglaskom na kretanje, kondiciju, eksplozivnost i kvalitetnu tehniku pri većem intenzitetu.'
+      }
+    };
+    let currentTrainer = 'adin';
+    const trainerStage = document.getElementById('trainerStage');
+    function openTrainer(key) {
+      currentTrainer = key;
+      const t = trainers[key];
+      document.getElementById('selectedTrainerImg').src = t.img;
+      document.getElementById('selectedTrainerBadge').textContent = t.badge;
+      document.getElementById('selectedTrainerName').textContent = t.name;
+      document.getElementById('selectedTrainerRole').textContent = t.role;
+      document.getElementById('selectedTrainerPrice').textContent = t.price;
+      document.getElementById('selectedTrainerPackage').textContent = t.package;
+      document.getElementById('selectedTrainerPhone').textContent = t.phone;
+      document.getElementById('selectedTrainerHours').textContent = t.hours;
+      document.getElementById('selectedTrainerExperience').textContent = t.exp;
+      document.getElementById('selectedTrainerBest').textContent = t.best;
+      document.getElementById('selectedTrainerAbout').textContent = t.about;
+      document.getElementById('trainerCall').href = `tel:${t.phoneHref}`;
+      document.getElementById('selectedTrainerSpecialties').innerHTML = t.specialties.map(s => `<span class="chip">${s}</span>`).join('');
+      trainerStage.classList.add('detail-open');
+    }
+    document.querySelectorAll('[data-trainer]').forEach(btn => btn.addEventListener('click', () => openTrainer(btn.dataset.trainer)));
+    document.getElementById('closeTrainer').addEventListener('click', () => trainerStage.classList.remove('detail-open'));
+    document.getElementById('switchTrainer').addEventListener('click', () => openTrainer(currentTrainer === 'adin' ? 'lana' : 'adin'));
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  </script>
+</body>
+</html>
