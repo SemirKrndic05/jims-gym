@@ -231,6 +231,28 @@
     .member-mini strong { display:block; margin-top:4px; }
     .demo-note { margin-top:14px; color:#768078; font-size:11px; }
 
+
+    /* FIREBASE MEMBER LOGIN */
+    .member-auth-shell { position:relative; }
+    .auth-card { background:#f8faf7; color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
+    .auth-card h3 { margin:0 0 7px; font-size:26px; letter-spacing:-.035em; }
+    .auth-card > p { margin:0 0 20px; color:var(--muted); font-size:13px; }
+    .login-fields { display:grid; gap:11px; }
+    .login-field label { display:block; margin:0 0 6px; color:var(--muted); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; }
+    .login-input { width:100%; border:1px solid var(--line); background:white; color:var(--text); border-radius:14px; padding:13px 14px; outline:none; transition:.2s; }
+    .login-input:focus { border-color:rgba(79,125,98,.55); box-shadow:0 0 0 4px rgba(79,125,98,.10); }
+    .login-error { min-height:19px; margin:10px 0 0; color:#a34141; font-size:12px; font-weight:700; }
+    .auth-note { margin-top:14px; color:#768078; font-size:11px; }
+    .auth-loading { display:none; align-items:center; gap:10px; margin-top:13px; color:var(--muted); font-size:12px; }
+    .auth-loading.show { display:flex; }
+    .spinner { width:16px; height:16px; border:2px solid #d7ddd8; border-top-color:var(--brand-dark); border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .member-card.firebase-card { display:none; }
+    .member-card.firebase-card.show { display:block; }
+    .status.inactive { background:#f2dddd; color:#8a3838; }
+    .member-actions { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-top:17px; padding-top:16px; border-top:1px solid var(--line); }
+    .member-actions small { color:var(--muted); }
+
     /* PRICING */
     .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .price-card { border-radius:27px; background:var(--surface); border:1px solid var(--line); padding:28px; position:relative; overflow:hidden; }
@@ -510,33 +532,58 @@
         <div class="membership-wrap">
           <div class="membership-grid">
             <div class="membership-copy">
-              <span class="eyebrow" style="background:rgba(255,255,255,.08);color:#d6eadc;border-color:rgba(255,255,255,.10)">Spremno za bazu kasnije</span>
-              <h2>Moj Jim's — sve o članarini na jednom mjestu.</h2>
-              <p>Ovaj dio trenutno samo pokazuje kako bi izgledao članski profil. Kasnije ga možemo spojiti na Firebase ili drugu bazu tako da svaki član vidi samo svoje podatke.</p>
+              <span class="eyebrow" style="background:rgba(255,255,255,.08);color:#d6eadc;border-color:rgba(255,255,255,.10)">Firebase članstvo</span>
+              <h2>Moj Jim's — privatni podaci svakog člana.</h2>
+              <p>Član se prijavljuje svojim emailom i lozinkom, a stranica iz Firestore baze učitava samo dokument koji pripada njegovom Firebase nalogu.</p>
               <div class="future-list">
-                <div><b>✓</b> datum isteka članarine</div>
-                <div><b>✓</b> status članarine i preostali dani</div>
-                <div><b>✓</b> posljednji ulazak i istorija dolazaka</div>
-                <div><b>✓</b> admin može produžiti ili mijenjati članstvo</div>
+                <div><b>✓</b> datum isteka i preostali dani</div>
+                <div><b>✓</b> status i paket članarine</div>
+                <div><b>✓</b> broj dolazaka člana</div>
+                <div><b>✓</b> spremno za kasniji admin panel</div>
               </div>
             </div>
-            <div class="member-card">
-              <div class="member-card-top">
-                <div class="member-profile"><div class="avatar">AK</div><div><strong>Amar Karić</strong><span>Član #JG-2048</span></div></div>
-                <span class="status">AKTIVNA</span>
+
+            <div class="member-auth-shell">
+              <div class="auth-card" id="loginPanel">
+                <h3>Prijava člana</h3>
+                <p>Unesi podatke koje ti je dodijelila teretana.</p>
+                <div class="login-fields">
+                  <div class="login-field">
+                    <label for="memberEmailInput">Email</label>
+                    <input class="login-input" id="memberEmailInput" type="email" autocomplete="email" placeholder="ime@email.com" />
+                  </div>
+                  <div class="login-field">
+                    <label for="memberPasswordInput">Lozinka</label>
+                    <input class="login-input" id="memberPasswordInput" type="password" autocomplete="current-password" placeholder="••••••••" />
+                  </div>
+                  <button class="btn btn-primary" id="memberLoginBtn" type="button" style="width:100%; margin-top:4px">Prijavi se</button>
+                </div>
+                <div class="auth-loading" id="authLoading"><span class="spinner"></span><span>Učitavam profil...</span></div>
+                <div class="login-error" id="loginError"></div>
+                <div class="auth-note">Demo koristi Firebase Authentication i Cloud Firestore. Podaci nisu hardkodirani u kartici.</div>
               </div>
-              <div class="expire">
-                <small>Do isteka članarine</small>
-                <div class="expire-num"><strong>18</strong><span>dana</span></div>
+
+              <div class="member-card firebase-card" id="memberProfileCard">
+                <div class="member-card-top">
+                  <div class="member-profile"><div class="avatar" id="memberAvatar">JG</div><div><strong id="memberName">Član</strong><span id="memberId">Jim's Gym član</span></div></div>
+                  <span class="status" id="memberStatus">AKTIVNA</span>
+                </div>
+                <div class="expire">
+                  <small>Do isteka članarine</small>
+                  <div class="expire-num"><strong id="memberDays">0</strong><span>dana</span></div>
+                </div>
+                <div class="progress"><div id="memberProgress" style="width:0%"></div></div>
+                <div class="member-mini-grid">
+                  <div class="member-mini"><small>Ističe</small><strong id="memberExpiry">—</strong></div>
+                  <div class="member-mini"><small>Email</small><strong id="memberEmail">—</strong></div>
+                  <div class="member-mini"><small>Paket</small><strong id="memberPackage">—</strong></div>
+                  <div class="member-mini"><small>Ulasci ovaj mjesec</small><strong id="memberVisits">0</strong></div>
+                </div>
+                <div class="member-actions">
+                  <small>Podaci učitani iz Firestore baze.</small>
+                  <button class="btn btn-soft btn-sm" id="memberLogoutBtn" type="button">Odjavi se</button>
+                </div>
               </div>
-              <div class="progress"><div></div></div>
-              <div class="member-mini-grid">
-                <div class="member-mini"><small>Ističe</small><strong>11.09.2026.</strong></div>
-                <div class="member-mini"><small>Posljednji ulazak</small><strong>Danas • 12:42</strong></div>
-                <div class="member-mini"><small>Paket</small><strong>Mjesečna</strong></div>
-                <div class="member-mini"><small>Ulasci ovaj mjesec</small><strong>14</strong></div>
-              </div>
-              <div class="demo-note">Demo profil — nema stvarne baze niti prijave u ovoj verziji.</div>
             </div>
           </div>
         </div>
@@ -624,6 +671,9 @@
     </div>
   </footer>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     const muscleData = {
       chest: {
@@ -748,6 +798,139 @@
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+
+    // FIREBASE: Authentication + Firestore member profile
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_R09Qzsk0wLRP_kLUYj0KYPSYrVCeziI",
+      authDomain: "jims-gym-1fdde.firebaseapp.com",
+      projectId: "jims-gym-1fdde",
+      storageBucket: "jims-gym-1fdde.firebasestorage.app",
+      messagingSenderId: "929307669110",
+      appId: "1:929307669110:web:241e13278b30e9c1e82557"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const loginPanel = document.getElementById('loginPanel');
+    const memberProfileCard = document.getElementById('memberProfileCard');
+    const memberLoginBtn = document.getElementById('memberLoginBtn');
+    const memberLogoutBtn = document.getElementById('memberLogoutBtn');
+    const memberEmailInput = document.getElementById('memberEmailInput');
+    const memberPasswordInput = document.getElementById('memberPasswordInput');
+    const loginError = document.getElementById('loginError');
+    const authLoading = document.getElementById('authLoading');
+
+    function setAuthLoading(show) {
+      authLoading.classList.toggle('show', show);
+      memberLoginBtn.disabled = show;
+      memberLoginBtn.textContent = show ? 'Prijavljujem...' : 'Prijavi se';
+    }
+
+    function formatDate(date) {
+      return new Intl.DateTimeFormat('bs-BA', { day:'2-digit', month:'2-digit', year:'numeric' }).format(date);
+    }
+
+    function getInitials(name = '') {
+      return name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0].toUpperCase()).join('') || 'JG';
+    }
+
+    function toDate(value) {
+      if (!value) return null;
+      if (typeof value.toDate === 'function') return value.toDate();
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function renderMember(user, data) {
+      const now = new Date();
+      const expiry = toDate(data.datumIsteka);
+      const start = toDate(data.datumPocetka);
+      const activeByDate = expiry ? expiry.getTime() >= now.getTime() : false;
+      const isActive = data.aktivna === true && activeByDate;
+      const daysLeft = expiry ? Math.max(0, Math.ceil((expiry.getTime() - now.getTime()) / 86400000)) : 0;
+
+      let progress = 0;
+      if (start && expiry && expiry > start) {
+        const total = expiry.getTime() - start.getTime();
+        const remaining = Math.max(0, Math.min(total, expiry.getTime() - now.getTime()));
+        progress = Math.round((remaining / total) * 100);
+      }
+
+      document.getElementById('memberAvatar').textContent = getInitials(data.ime);
+      document.getElementById('memberName').textContent = data.ime || 'Jim\'s Gym član';
+      document.getElementById('memberId').textContent = `Član #JG-${user.uid.slice(0,6).toUpperCase()}`;
+      document.getElementById('memberDays').textContent = daysLeft;
+      document.getElementById('memberExpiry').textContent = expiry ? formatDate(expiry) : 'Nije uneseno';
+      document.getElementById('memberEmail').textContent = data.email || user.email || '—';
+      document.getElementById('memberPackage').textContent = data.paket || '—';
+      document.getElementById('memberVisits').textContent = data.brojDolazaka ?? 0;
+      document.getElementById('memberProgress').style.width = `${progress}%`;
+
+      const status = document.getElementById('memberStatus');
+      status.textContent = isActive ? 'AKTIVNA' : 'ISTEKLA';
+      status.classList.toggle('inactive', !isActive);
+
+      loginPanel.style.display = 'none';
+      memberProfileCard.classList.add('show');
+    }
+
+    function showLogin(message = '') {
+      memberProfileCard.classList.remove('show');
+      loginPanel.style.display = 'block';
+      loginError.textContent = message;
+      setAuthLoading(false);
+    }
+
+    async function loginMember() {
+      const email = memberEmailInput.value.trim();
+      const password = memberPasswordInput.value;
+      loginError.textContent = '';
+
+      if (!email || !password) {
+        loginError.textContent = 'Unesi email i lozinku.';
+        return;
+      }
+
+      try {
+        setAuthLoading(true);
+        await auth.signInWithEmailAndPassword(email, password);
+      } catch (error) {
+        console.error(error);
+        showLogin('Email ili lozinka nisu ispravni.');
+      }
+    }
+
+    memberLoginBtn.addEventListener('click', loginMember);
+    memberPasswordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loginMember();
+    });
+    memberLogoutBtn.addEventListener('click', () => auth.signOut());
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        showLogin();
+        return;
+      }
+
+      try {
+        setAuthLoading(true);
+        const doc = await db.collection('members').doc(user.uid).get();
+        if (!doc.exists) {
+          await auth.signOut();
+          showLogin('Za ovaj nalog ne postoji članski profil u bazi.');
+          return;
+        }
+        renderMember(user, doc.data());
+        setAuthLoading(false);
+      } catch (error) {
+        console.error(error);
+        await auth.signOut();
+        showLogin('Ne mogu učitati profil. Provjeri Firestore pravila i Authorized domains.');
+      }
+    });
   </script>
 </body>
 </html>
