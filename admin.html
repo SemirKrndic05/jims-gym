@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Jim's Gym | Admin panel</title>
+
+  <style>
+    :root {
+      --bg: #f5f6f2;
+      --surface: #ffffff;
+      --surface-2: #eef1eb;
+      --text: #17211c;
+      --muted: #6b746f;
+      --line: rgba(23, 33, 28, 0.11);
+      --brand: #4f7d62;
+      --brand-dark: #315440;
+      --brand-soft: #dce9df;
+      --danger: #a34141;
+      --danger-soft: #f4dfdf;
+      --warning: #a46d1a;
+      --warning-soft: #f5ead5;
+      --shadow: 0 18px 55px rgba(37, 52, 44, 0.10);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 7% 4%, rgba(79,125,98,.11), transparent 25rem),
+        radial-gradient(circle at 96% 16%, rgba(79,125,98,.07), transparent 23rem),
+        var(--bg);
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .hidden { display: none !important; }
+
+    .shell {
+      width: min(1400px, calc(100% - 34px));
+      margin: 0 auto;
+      padding: 20px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 14px 12px 18px;
+      background: rgba(255,255,255,.89);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 8px 30px rgba(28,42,34,.06);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -.04em;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 1000;
+      transform: rotate(-4deg);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .admin-chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-weight: 850;
+      transition: .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--text); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-soft { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 9px 11px; font-size: 12px; }
+
+    .login-wrap {
+      min-height: calc(100vh - 125px);
+      display: grid;
+      place-items: center;
+      padding: 40px 0;
+    }
+
+    .login-card {
+      width: min(510px, 100%);
+      border-radius: 30px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--brand-dark);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .login-card h1 {
+      margin: 18px 0 8px;
+      font-size: 46px;
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+
+    .login-card > p {
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .field { display: grid; gap: 6px; }
+    .field + .field { margin-top: 12px; }
+
+    label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(79,125,98,.55);
+      box-shadow: 0 0 0 4px rgba(79,125,98,.09);
+    }
+
+    .login-card .btn { width: 100%; margin-top: 16px; }
+
+    .error {
+      min-height: 19px;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 750;
+      margin-top: 10px;
+    }
+
+    .dashboard { padding-top: 34px; }
+
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin: 18px 2px 30px;
+    }
+
+    .hero-row h1 {
+      margin: 9px 0 5px;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: .9;
+      letter-spacing: -.06em;
+    }
+
+    .hero-row p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 670px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 20px;
+      box-shadow: 0 8px 28px rgba(30,43,36,.05);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 34px;
+      letter-spacing: -.045em;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 15px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 34px rgba(30,43,36,.055);
+      overflow: hidden;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 970px;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      background: #f0f3ef;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .065em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 15px 16px;
+      border-top: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .member-cell {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 200px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--brand-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .member-cell strong { display: block; }
+    .member-cell small { display: block; color: var(--muted); margin-top: 2px; }
+
+    .status {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 7px 9px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 900;
+      font-size: 10px;
+    }
+
+    .status.expired {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status.soon {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 44px 20px !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(9,15,12,.48);
+      backdrop-filter: blur(7px);
+    }
+
+    .modal {
+      width: min(720px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      padding: 28px;
+      box-shadow: 0 28px 90px rgba(0,0,0,.24);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -.045em;
+    }
+
+    .modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+    .close {
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .form-grid .wide { grid-column: 1 / -1; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      max-width: 390px;
+      background: var(--text);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 14px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    @media (max-width: 850px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .hero-row { align-items: start; flex-direction: column; }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar .btn { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .admin-chip { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 20px, 1400px); }
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat { padding: 15px; }
+      .stat strong { font-size: 28px; }
+      .login-card { padding: 25px; }
+      .login-card h1 { font-size: 39px; }
+      .topbar { top: 5px; }
+      .top-actions .btn-soft { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="logo" href="./index.html">
+        <span class="logo-mark">JG</span>
+        <span>Jim's Gym</span>
+      </a>
+
+      <div class="top-actions">
+        <span id="adminChip" class="admin-chip hidden">ADMIN</span>
+        <a class="btn btn-soft btn-sm" href="./index.html">← Glavni sajt</a>
+        <button id="logoutBtn" class="btn btn-primary btn-sm hidden">Odjavi se</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="loginSection" class="login-wrap">
+        <div class="login-card">
+          <span class="eyebrow">Vlasnički pristup</span>
+          <h1>Admin panel</h1>
+          <p>Prijava je dozvoljena samo nalogu koji je označen kao administrator u Firestore bazi.</p>
+
+          <div class="field">
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@jimsgym.ba" />
+          </div>
+
+          <div class="field">
+            <label for="adminPassword">Lozinka</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+
+          <button id="loginBtn" class="btn btn-primary">Prijavi se</button>
+          <div id="loginError" class="error"></div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="hero-row">
+          <div>
+            <span class="eyebrow">Jim's Gym database</span>
+            <h1>Članovi</h1>
+            <p>Pregled članarina, paketa, isteka i osnovnih podataka članova na jednom mjestu.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Ukupno članova</span><strong id="statTotal">0</strong></div>
+          <div class="stat"><span>Aktivnih</span><strong id="statActive">0</strong></div>
+          <div class="stat"><span>Ističe u 7 dana</span><strong id="statSoon">0</strong></div>
+          <div class="stat"><span>Isteklih / deaktiviranih</span><strong id="statExpired">0</strong></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" class="search" type="search" placeholder="Pretraži ime, email, telefon ili paket..." />
+          <button id="openAddBtn" class="btn btn-primary">+ Dodaj člana</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Član</th>
+                  <th>Paket</th>
+                  <th>Telefon</th>
+                  <th>Ističe</th>
+                  <th>Dolazaka</th>
+                  <th>Status</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody id="membersBody">
+                <tr><td colspan="7" class="empty">Učitavam članove...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="addModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>Dodaj novog člana</h2>
+          <p>Kreira Firebase login i njegov članski profil.</p>
+        </div>
+        <button class="close" data-close="addModal">×</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Ime i prezime</label>
+          <input id="addName" placeholder="Npr. Emir Mehić" />
+        </div>
+        <div class="field">
+          <label>Telefon</label>
+          <input id="addPhone" placeholder="+387 61 123 456" />
+        </div>
+        <div class="field">
+          <label>Email za prijavu</label>
+          <input id="addEmail" type="email" placeholder="emir@example.com" />
+        </div>
+        <div class="field">
+          <label>Početna lozinka</label>
+          <input id="addPassword" type="password" placeholder="Najmanje 6 znakova" />
+        </div>
+        <div class="field">
+          <label>Paket</label>
+          <select id="addPackage">
+            <option>Basic</option>
+            <option selected>Premium</option>
+            <option>Student</option>
+            <option>Unlimited</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Broj dolazaka</label>
+          <input id="addVisits" type="number" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label>Datum početka</label>
+          <input id="addStart" type="date" />
+        </div>
+        <div class="field">
+          <label>Datum isteka</label>
+          <input id="addExpiry" type="date" />
+        </div>
+      </div>
+
+      <div id="addError" class="error"></div>
+      <div class="notice">Članu pošalji email i početnu lozinku. Kasnije možemo dodati reset lozinke i automatski email.</div>
+
+      <div class="modal-actions">
+        <button class="btn btn-soft" data-close="addModal">Odustani</button>
+        <button id="createMemberBtn" class="btn btn-primary">Kreiraj člana</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2>Uredi člana</h2>
+          <p id="editSubtitle">Promijeni članske podatke.</p>
+        </div>
+        <button class="close" data-close="editModal">×</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Ime i prezime</label>
+          <input id="editName" />
+        </div>
+        <div class="field">
+          <label>Telefon</label>
+          <input id="editPhone" />
+        </div>
+        <div class="field">
+          <label>Paket</label>
+          <select id="editPackage">
+            <option>Basic</option>
+            <option>Premium</option>
+            <option>Student</option>
+            <option>Unlimited</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Broj dolazaka</label>
+          <input id="editVisits" type="number" min="0" />
+        </div>
+        <div class="field">
+          <label>Datum početka</label>
+          <input id="editStart" type="date" />
+        </div>
+        <div class="field">
+          <label>Datum isteka</label>
+          <input id="editExpiry" type="date" />
+        </div>
+        <div class="field wide">
+          <label>Status</label>
+          <select id="editActive">
+            <option value="true">Aktivan</option>
+            <option value="false">Deaktiviran</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="editError" class="error"></div>
+
+      <div class="modal-actions">
+        <button id="extendModalBtn" class="btn btn-soft">+30 dana</button>
+        <button class="btn btn-soft" data-close="editModal">Odustani</button>
+        <button id="saveMemberBtn" class="btn btn-primary">Sačuvaj</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_RO9QszKOwLRP_kLUYjOKYPSYrVCeziI",
+      authDomain: "jims-gym-1fdde.firebaseapp.com",
+      projectId: "jims-gym-1fdde",
+      storageBucket: "jims-gym-1fdde.firebasestorage.app",
+      messagingSenderId: "929307669110",
+      appId: "1:929307669110:web:241e13278b30e9c1e82557"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboard = document.getElementById('dashboard');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const adminChip = document.getElementById('adminChip');
+    const loginError = document.getElementById('loginError');
+    const searchInput = document.getElementById('searchInput');
+    const membersBody = document.getElementById('membersBody');
+
+    let members = [];
+    let unsubscribeMembers = null;
+    let editingId = null;
+
+    function toast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function toDate(value) {
+      if (!value) return null;
+      if (typeof value.toDate === 'function') return value.toDate();
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function dateInputValue(value) {
+      const d = toDate(value);
+      if (!d) return '';
+      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0,10);
+    }
+
+    function localDateFromInput(value) {
+      if (!value) return null;
+      const [y,m,d] = value.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function formatDate(value) {
+      const d = toDate(value);
+      if (!d) return '—';
+      return new Intl.DateTimeFormat('bs-BA', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+      }).format(d);
+    }
+
+    function initials(name='') {
+      return name.trim().split(/\s+/).filter(Boolean).slice(0,2)
+        .map(x => x[0].toUpperCase()).join('') || 'JG';
+    }
+
+    function statusFor(member) {
+      const now = new Date();
+      const expiry = toDate(member.datumIsteka);
+
+      if (member.aktivna !== true || !expiry || expiry < now) {
+        return { text: 'ISTEKLA', cls: 'expired' };
+      }
+
+      const days = Math.ceil((expiry - now) / 86400000);
+      if (days <= 7) return { text: `${days} DANA`, cls: 'soon' };
+      return { text: 'AKTIVNA', cls: '' };
+    }
+
+    function setDefaultDates() {
+      const start = new Date();
+      const expiry = new Date();
+      expiry.setDate(expiry.getDate() + 30);
+      document.getElementById('addStart').value = dateInputValue(start);
+      document.getElementById('addExpiry').value = dateInputValue(expiry);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById('openAddBtn').addEventListener('click', () => {
+      document.getElementById('addError').textContent = '';
+      setDefaultDates();
+      openModal('addModal');
+    });
+
+    function updateStats() {
+      const now = new Date();
+      let active = 0, soon = 0, expired = 0;
+
+      members.forEach(m => {
+        const expiry = toDate(m.datumIsteka);
+        const isActive = m.aktivna === true && expiry && expiry >= now;
+        if (!isActive) {
+          expired++;
+          return;
+        }
+
+        active++;
+        const days = Math.ceil((expiry - now) / 86400000);
+        if (days <= 7) soon++;
+      });
+
+      document.getElementById('statTotal').textContent = members.length;
+      document.getElementById('statActive').textContent = active;
+      document.getElementById('statSoon').textContent = soon;
+      document.getElementById('statExpired').textContent = expired;
+    }
+
+    function renderMembers() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = members.filter(m => {
+        const hay = [
+          m.ime, m.email, m.telefon, m.paket
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        membersBody.innerHTML = `<tr><td colspan="7" class="empty">Nema članova za ovaj prikaz.</td></tr>`;
+        return;
+      }
+
+      membersBody.innerHTML = filtered.map(m => {
+        const s = statusFor(m);
+        return `
+          <tr>
+            <td>
+              <div class="member-cell">
+                <div class="avatar">${initials(m.ime)}</div>
+                <div>
+                  <strong>${escapeHtml(m.ime || 'Bez imena')}</strong>
+                  <small>${escapeHtml(m.email || '—')}</small>
+                </div>
+              </div>
+            </td>
+            <td>${escapeHtml(m.paket || '—')}</td>
+            <td>${escapeHtml(m.telefon || '—')}</td>
+            <td>${formatDate(m.datumIsteka)}</td>
+            <td>${Number(m.brojDolazaka || 0)}</td>
+            <td><span class="status ${s.cls}">${s.text}</span></td>
+            <td>
+              <div class="actions">
+                <button class="btn btn-soft btn-sm" onclick="openEdit('${m.id}')">Uredi</button>
+                <button class="btn btn-soft btn-sm" onclick="extend30('${m.id}')">+30 dana</button>
+                <button class="btn btn-danger btn-sm" onclick="toggleActive('${m.id}')">${m.aktivna === true ? 'Deaktiviraj' : 'Aktiviraj'}</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(value='') {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    searchInput.addEventListener('input', renderMembers);
+
+    function watchMembers() {
+      if (unsubscribeMembers) unsubscribeMembers();
+
+      unsubscribeMembers = db.collection('members').onSnapshot(snapshot => {
+        members = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        members.sort((a,b) => String(a.ime || '').localeCompare(String(b.ime || ''), 'bs'));
+        updateStats();
+        renderMembers();
+      }, error => {
+        console.error(error);
+        membersBody.innerHTML = `<tr><td colspan="7" class="empty">Ne mogu učitati članove. Provjeri Firestore Rules.</td></tr>`;
+      });
+    }
+
+    async function isAdmin(user) {
+      const doc = await db.collection('admins').doc(user.uid).get();
+      return doc.exists;
+    }
+
+    loginBtn.addEventListener('click', async () => {
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      loginError.textContent = '';
+
+      if (!email || !password) {
+        loginError.textContent = 'Unesi email i lozinku.';
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Prijavljujem...';
+
+      try {
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        if (!(await isAdmin(credential.user))) {
+          await auth.signOut();
+          loginError.textContent = 'Ovaj nalog nije administrator.';
+        }
+      } catch (error) {
+        console.error(error);
+        loginError.textContent = 'Prijava nije uspjela. Provjeri podatke.';
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Prijavi se';
+      }
+    });
+
+    document.getElementById('adminPassword').addEventListener('keydown', e => {
+      if (e.key === 'Enter') loginBtn.click();
+    });
+
+    logoutBtn.addEventListener('click', () => auth.signOut());
+
+    auth.onAuthStateChanged(async user => {
+      if (!user) {
+        if (unsubscribeMembers) {
+          unsubscribeMembers();
+          unsubscribeMembers = null;
+        }
+        loginSection.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        adminChip.classList.add('hidden');
+        return;
+      }
+
+      try {
+        if (!(await isAdmin(user))) {
+          await auth.signOut();
+          return;
+        }
+
+        loginSection.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        adminChip.classList.remove('hidden');
+        adminChip.textContent = user.email || 'ADMIN';
+        watchMembers();
+      } catch (error) {
+        console.error(error);
+        await auth.signOut();
+      }
+    });
+
+    document.getElementById('createMemberBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('createMemberBtn');
+      const err = document.getElementById('addError');
+
+      const ime = document.getElementById('addName').value.trim();
+      const telefon = document.getElementById('addPhone').value.trim();
+      const email = document.getElementById('addEmail').value.trim();
+      const password = document.getElementById('addPassword').value;
+      const paket = document.getElementById('addPackage').value;
+      const brojDolazaka = Number(document.getElementById('addVisits').value || 0);
+      const start = localDateFromInput(document.getElementById('addStart').value);
+      const expiry = localDateFromInput(document.getElementById('addExpiry').value);
+
+      err.textContent = '';
+
+      if (!ime || !email || !password || !start || !expiry) {
+        err.textContent = 'Popuni ime, email, lozinku i datume.';
+        return;
+      }
+
+      if (password.length < 6) {
+        err.textContent = 'Lozinka mora imati najmanje 6 znakova.';
+        return;
+      }
+
+      if (expiry <= start) {
+        err.textContent = 'Datum isteka mora biti poslije datuma početka.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Kreiram...';
+
+      let createdUser = null;
+
+      try {
+        let secondaryApp = firebase.apps.find(app => app.name === 'MemberCreator');
+        if (!secondaryApp) {
+          secondaryApp = firebase.initializeApp(firebaseConfig, 'MemberCreator');
+        }
+
+        const secondaryAuth = secondaryApp.auth();
+        const credential = await secondaryAuth.createUserWithEmailAndPassword(email, password);
+        createdUser = credential.user;
+
+        await db.collection('members').doc(createdUser.uid).set({
+          ime,
+          email,
+          telefon,
+          paket,
+          brojDolazaka,
+          aktivna: true,
+          datumPocetka: firebase.firestore.Timestamp.fromDate(start),
+          datumIsteka: firebase.firestore.Timestamp.fromDate(expiry),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        await secondaryAuth.signOut();
+
+        document.getElementById('addName').value = '';
+        document.getElementById('addPhone').value = '';
+        document.getElementById('addEmail').value = '';
+        document.getElementById('addPassword').value = '';
+        document.getElementById('addVisits').value = '0';
+        closeModal('addModal');
+        toast('Novi član je uspješno kreiran.');
+      } catch (error) {
+        console.error(error);
+
+        if (createdUser) {
+          try { await createdUser.delete(); } catch (_) {}
+        }
+
+        if (error.code === 'auth/email-already-in-use') {
+          err.textContent = 'Taj email već postoji u Firebase Authenticationu.';
+        } else if (error.code === 'auth/invalid-email') {
+          err.textContent = 'Email adresa nije ispravna.';
+        } else {
+          err.textContent = 'Nisam mogao kreirati člana. Pogledaj Console ako se ponovi.';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kreiraj člana';
+      }
+    });
+
+    window.openEdit = function(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+
+      editingId = id;
+      document.getElementById('editSubtitle').textContent = m.email || id;
+      document.getElementById('editName').value = m.ime || '';
+      document.getElementById('editPhone').value = m.telefon || '';
+      document.getElementById('editPackage').value = m.paket || 'Premium';
+      document.getElementById('editVisits').value = Number(m.brojDolazaka || 0);
+      document.getElementById('editStart').value = dateInputValue(m.datumPocetka);
+      document.getElementById('editExpiry').value = dateInputValue(m.datumIsteka);
+      document.getElementById('editActive').value = m.aktivna === true ? 'true' : 'false';
+      document.getElementById('editError').textContent = '';
+      openModal('editModal');
+    }
+
+    document.getElementById('saveMemberBtn').addEventListener('click', async () => {
+      if (!editingId) return;
+
+      const start = localDateFromInput(document.getElementById('editStart').value);
+      const expiry = localDateFromInput(document.getElementById('editExpiry').value);
+      const err = document.getElementById('editError');
+
+      if (!start || !expiry || expiry <= start) {
+        err.textContent = 'Provjeri datume članarine.';
+        return;
+      }
+
+      const btn = document.getElementById('saveMemberBtn');
+      btn.disabled = true;
+      btn.textContent = 'Čuvam...';
+
+      try {
+        await db.collection('members').doc(editingId).update({
+          ime: document.getElementById('editName').value.trim(),
+          telefon: document.getElementById('editPhone').value.trim(),
+          paket: document.getElementById('editPackage').value,
+          brojDolazaka: Number(document.getElementById('editVisits').value || 0),
+          datumPocetka: firebase.firestore.Timestamp.fromDate(start),
+          datumIsteka: firebase.firestore.Timestamp.fromDate(expiry),
+          aktivna: document.getElementById('editActive').value === 'true',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        closeModal('editModal');
+        toast('Podaci člana su sačuvani.');
+      } catch (error) {
+        console.error(error);
+        err.textContent = 'Nisam mogao sačuvati promjene.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sačuvaj';
+      }
+    });
+
+    function add30DaysFrom(value) {
+      const today = new Date();
+      today.setHours(12,0,0,0);
+
+      const current = toDate(value);
+      const base = current && current > today ? new Date(current) : today;
+      base.setDate(base.getDate() + 30);
+      return base;
+    }
+
+    window.extend30 = async function(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+
+      const newExpiry = add30DaysFrom(m.datumIsteka);
+
+      try {
+        await db.collection('members').doc(id).update({
+          datumIsteka: firebase.firestore.Timestamp.fromDate(newExpiry),
+          aktivna: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        toast(`Članarina produžena do ${formatDate(newExpiry)}.`);
+      } catch (error) {
+        console.error(error);
+        toast('Produženje nije uspjelo.');
+      }
+    }
+
+    document.getElementById('extendModalBtn').addEventListener('click', () => {
+      const current = localDateFromInput(document.getElementById('editExpiry').value);
+      document.getElementById('editExpiry').value = dateInputValue(add30DaysFrom(current));
+      document.getElementById('editActive').value = 'true';
+    });
+
+    window.toggleActive = async function(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+
+      try {
+        await db.collection('members').doc(id).update({
+          aktivna: m.aktivna !== true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        toast(m.aktivna === true ? 'Član je deaktiviran.' : 'Član je ponovo aktiviran.');
+      } catch (error) {
+        console.error(error);
+        toast('Promjena statusa nije uspjela.');
+      }
+    }
+
+    setDefaultDates();
+  </script>
+</body>
+</html>
