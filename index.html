@@ -7,15 +7,15 @@
   <title>Jim's Gym | Treniraj pametnije</title>
   <style>
     :root {
-      --bg: #f5f6f2;
-      --surface: #ffffff;
-      --surface-2: #eef1eb;
+      --bg: #e8eee7;
+      --surface: #f3f7f2;
+      --surface-2: #e6ede6;
       --text: #17211c;
-      --muted: #6b746f;
+      --muted: #627068;
       --line: rgba(23, 33, 28, 0.10);
-      --brand: #4f7d62;
-      --brand-dark: #315440;
-      --brand-soft: #dce9df;
+      --brand: #5a896d;
+      --brand-dark: #22352a;
+      --brand-soft: #d8e5db;
       --warning: #d59c42;
       --shadow: 0 18px 55px rgba(37, 52, 44, 0.10);
       --radius: 28px;
@@ -28,12 +28,29 @@
       margin: 0;
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 7% 4%, rgba(79,125,98,.10), transparent 23rem),
-        radial-gradient(circle at 94% 22%, rgba(79,125,98,.08), transparent 20rem),
-        var(--bg);
+        radial-gradient(circle at 12% 0%, rgba(34,53,42,.20), transparent 28rem),
+        radial-gradient(circle at 100% 14%, rgba(90,137,109,.22), transparent 26rem),
+        linear-gradient(180deg, #dde6dc 0%, #dce5db 38%, #dfe7de 100%);
       color: var(--text);
       line-height: 1.55;
       overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .62;
+      background:
+        linear-gradient(rgba(34,53,42,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,53,42,.045) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.20), transparent 12rem),
+        radial-gradient(circle at 80% 15%, rgba(90,137,109,.12), transparent 14rem),
+        radial-gradient(circle at 50% 80%, rgba(34,53,42,.05), transparent 18rem);
+      background-size: 26px 26px, 26px 26px, auto, auto, auto;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
     }
 
     img { display:block; max-width:100%; }
@@ -59,13 +76,13 @@
     .nav-shell {
       position: sticky; top: 0; z-index: 50;
       padding: 14px 0;
-      background: linear-gradient(to bottom, rgba(245,246,242,.96), rgba(245,246,242,.78), transparent);
+      background: linear-gradient(to bottom, rgba(232,238,231,.96), rgba(232,238,231,.82), transparent);
       backdrop-filter: blur(16px);
     }
     nav {
       display:flex; align-items:center; justify-content:space-between; gap:24px;
       min-height: 66px; padding: 10px 12px 10px 18px;
-      border-radius: 22px; background:rgba(255,255,255,.88); border:1px solid rgba(23,33,28,.08); box-shadow:0 8px 30px rgba(28,42,34,.06);
+      border-radius: 22px; background:rgba(244,248,243,.92); border:1px solid rgba(23,33,28,.09); box-shadow:0 10px 32px rgba(28,42,34,.08);
     }
     .logo { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:-.04em; font-size:21px; }
     .logo-mark {
@@ -116,42 +133,65 @@
     .stat-pill span { color:rgba(255,255,255,.66); font-size:12px; }
 
     .quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:-28px; position:relative; z-index:5; }
-    .quick-card { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:23px; box-shadow:0 10px 30px rgba(31,45,38,.06); }
+    .quick-card { background:linear-gradient(180deg, rgba(241,246,240,.98), rgba(230,237,230,.98)); border:1px solid rgba(23,33,28,.08); border-radius:22px; padding:23px; box-shadow:0 10px 30px rgba(31,45,38,.06); }
     .quick-card .icon { width:42px; height:42px; border-radius:14px; background:var(--brand-soft); color:var(--brand-dark); display:grid; place-items:center; margin-bottom:20px; font-size:18px; }
     .quick-card strong { display:block; margin-bottom:4px; }
     .quick-card span { color:var(--muted); font-size:13px; }
 
     /* MUSCLE EXPLORER */
     .muscle-shell { display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:stretch; }
-    .body-card, .exercise-panel { border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); box-shadow:0 12px 40px rgba(25,39,31,.06); }
-    .body-card { padding:30px; position:relative; overflow:hidden; min-height:620px; }
-    .body-card::before { content:""; position:absolute; inset:auto -80px -80px auto; width:280px; height:280px; border-radius:50%; background:var(--brand-soft); filter:blur(2px); opacity:.75; }
-    .body-top { display:flex; justify-content:space-between; gap:18px; align-items:start; position:relative; z-index:2; }
-    .body-top h3 { margin:0; font-size:24px; letter-spacing:-.03em; }
-    .body-top p { margin:5px 0 0; color:var(--muted); font-size:14px; }
-    .body-badge { font-size:12px; font-weight:800; background:var(--surface-2); padding:9px 11px; border-radius:999px; white-space:nowrap; }
-    .body-stage { position:relative; height:480px; margin-top:20px; }
-    .silhouette { position:absolute; left:50%; top:8px; transform:translateX(-50%); width:250px; height:450px; opacity:.96; }
-    .hotspot {
-      position:absolute; z-index:4; border:1px solid rgba(49,84,64,.16); background:rgba(255,255,255,.92); color:var(--brand-dark); border-radius:999px;
-      padding:10px 12px; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(33,52,41,.10); transition:.2s;
+    .body-card, .exercise-panel { border-radius:var(--radius); border:1px solid var(--line); box-shadow:0 12px 40px rgba(25,39,31,.06); }
+    .body-card {
+      padding:30px; position:relative; overflow:hidden; min-height:620px; color:white;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(109,168,131,.22), transparent 14rem),
+        radial-gradient(circle at 10% 92%, rgba(109,168,131,.16), transparent 14rem),
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(180deg, #122019 0%, #182820 55%, #0f1914 100%);
+      background-size: auto, auto, 22px 22px, 22px 22px, auto;
     }
-    .hotspot:hover, .hotspot.active { background:var(--brand-dark); color:white; transform:scale(1.05); }
-    .hs-chest { top:103px; right:8%; }
-    .hs-back { top:160px; left:5%; }
-    .hs-shoulders { top:65px; left:6%; }
-    .hs-arms { top:205px; right:2%; }
-    .hs-core { top:242px; left:3%; }
-    .hs-legs { top:350px; right:5%; }
+    .body-card::before { content:""; position:absolute; inset:auto -80px -80px auto; width:280px; height:280px; border-radius:50%; background:rgba(125,177,143,.18); filter:blur(2px); opacity:.9; }
+    .body-top { display:flex; justify-content:space-between; gap:18px; align-items:start; position:relative; z-index:2; }
+    .body-top h3 { margin:0; font-size:24px; letter-spacing:-.03em; color:#ffffff; }
+    .body-top p { margin:5px 0 0; color:rgba(255,255,255,.72); font-size:14px; }
+    .body-badge { font-size:12px; font-weight:800; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.12); color:#d4e7d9; padding:9px 11px; border-radius:999px; white-space:nowrap; }
+    .body-stage {
+      position:relative; height:500px; margin-top:18px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(circle at 50% 16%, rgba(255,255,255,.10), transparent 10rem),
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+      background-size: auto, 20px 20px, 20px 20px, auto;
+    }
+    .muscle-illustration {
+      position:absolute; left:50%; top:8px; transform:translateX(-50%);
+      width:308px; height:auto; max-height:478px; object-fit:contain;
+      opacity:.98; filter:drop-shadow(0 18px 28px rgba(0,0,0,.32));
+    }
+    .hotspot {
+      position:absolute; z-index:4; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.10); color:#f1fbf4; border-radius:999px;
+      padding:10px 13px; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(0,0,0,.18); backdrop-filter:blur(10px); transition:.2s;
+    }
+    .hotspot:hover, .hotspot.active { background:#edf5ef; color:#183023; transform:scale(1.05); }
+    .hs-chest { top:120px; right:5%; }
+    .hs-back { top:176px; left:2%; }
+    .hs-shoulders { top:82px; left:5%; }
+    .hs-arms { top:238px; right:1%; }
+    .hs-core { top:274px; left:2%; }
+    .hs-legs { top:388px; right:6%; }
 
-    .exercise-panel { padding:32px; display:flex; flex-direction:column; }
+    .exercise-panel { padding:32px; display:flex; flex-direction:column; background:linear-gradient(180deg, #f2f7f2 0%, #e6eee6 100%); }
     .exercise-title-row { display:flex; justify-content:space-between; gap:20px; align-items:start; border-bottom:1px solid var(--line); padding-bottom:22px; }
     .exercise-title-row h3 { margin:0 0 5px; font-size:31px; letter-spacing:-.04em; }
     .exercise-title-row p { margin:0; color:var(--muted); font-size:14px; }
     .muscle-icon { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-dark); font-size:25px; flex:0 0 auto; }
     .exercise-list { display:grid; gap:13px; margin-top:22px; }
     .exercise-item { display:grid; grid-template-columns:50px 1fr auto; gap:15px; align-items:center; padding:15px; border:1px solid var(--line); border-radius:18px; transition:.2s; }
-    .exercise-item:hover { transform:translateX(4px); background:#fafbf9; border-color:rgba(79,125,98,.28); }
+    .exercise-item:hover { transform:translateX(4px); background:#f4f8f3; border-color:rgba(79,125,98,.28); }
     .exercise-num { width:45px; height:45px; border-radius:14px; display:grid; place-items:center; background:var(--text); color:white; font-weight:900; }
     .exercise-item h4 { margin:0 0 3px; font-size:16px; }
     .exercise-meta { color:var(--muted); font-size:12px; }
@@ -185,7 +225,7 @@
     .selected-trainer-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .selected-trainer-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(12,18,15,.78)); }
     .selected-badge { position:absolute; left:20px; bottom:20px; z-index:3; padding:11px 13px; border-radius:14px; background:rgba(255,255,255,.92); font-size:12px; font-weight:900; }
-    .trainer-info { background:var(--surface); border:1px solid var(--line); border-radius:30px; padding:34px; display:flex; flex-direction:column; }
+    .trainer-info { background:linear-gradient(180deg, #f8fbf8 0%, #eef4ee 100%); border:1px solid var(--line); border-radius:30px; padding:34px; display:flex; flex-direction:column; }
     .trainer-info-top { display:flex; justify-content:space-between; gap:18px; align-items:start; }
     .trainer-info h3 { margin:4px 0 4px; font-size:42px; letter-spacing:-.05em; line-height:1; }
     .trainer-info .role { color:var(--muted); }
@@ -211,7 +251,7 @@
     .future-list { display:grid; gap:11px; margin-top:26px; }
     .future-list div { display:flex; gap:12px; align-items:center; color:rgba(255,255,255,.80); font-size:14px; }
     .future-list b { width:27px; height:27px; border-radius:9px; display:grid; place-items:center; background:rgba(255,255,255,.10); color:#bfe1c9; }
-    .member-card { background:#f8faf7; color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
+    .member-card { background:linear-gradient(180deg, #f2f7f2 0%, #e6eee6 100%); color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
     .member-card-top { display:flex; justify-content:space-between; gap:15px; align-items:center; padding-bottom:19px; border-bottom:1px solid var(--line); }
     .member-profile { display:flex; gap:12px; align-items:center; }
     .avatar { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:var(--brand-dark); color:white; font-weight:900; }
@@ -234,7 +274,7 @@
 
     /* FIREBASE MEMBER LOGIN */
     .member-auth-shell { position:relative; }
-    .auth-card { background:#f8faf7; color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
+    .auth-card { background:linear-gradient(180deg, #f2f7f2 0%, #e6eee6 100%); color:var(--text); border-radius:27px; padding:26px; box-shadow:0 20px 70px rgba(0,0,0,.18); }
     .auth-card h3 { margin:0 0 7px; font-size:26px; letter-spacing:-.035em; }
     .auth-card > p { margin:0 0 20px; color:var(--muted); font-size:13px; }
     .login-fields { display:grid; gap:11px; }
@@ -255,7 +295,7 @@
 
     /* PRICING */
     .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .price-card { border-radius:27px; background:var(--surface); border:1px solid var(--line); padding:28px; position:relative; overflow:hidden; }
+    .price-card { border-radius:27px; background:linear-gradient(180deg, #edf4ed 0%, #e2ebe2 100%); border:1px solid var(--line); padding:28px; position:relative; overflow:hidden; }
     .price-card.featured { background:var(--brand-dark); color:white; transform:translateY(-10px); box-shadow:0 20px 50px rgba(49,84,64,.18); }
     .popular { position:absolute; right:18px; top:18px; font-size:11px; font-weight:900; padding:8px 10px; border-radius:999px; background:#d8eadc; color:#2a5a3c; }
     .price-card h3 { margin:0 0 7px; font-size:22px; }
@@ -421,24 +461,7 @@
               <span class="body-badge">6 grupa</span>
             </div>
             <div class="body-stage">
-              <svg class="silhouette" viewBox="0 0 240 460" aria-hidden="true">
-                <defs>
-                  <linearGradient id="bodyGradient" x1="0" x2="1" y1="0" y2="1">
-                    <stop offset="0" stop-color="#b8c9bd"/>
-                    <stop offset="1" stop-color="#7d9987"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="120" cy="45" r="31" fill="url(#bodyGradient)"/>
-                <path d="M96 79 C80 86,70 104,72 128 L82 229 C84 244,91 258,99 270 L95 426 C95 444,108 451,118 440 L123 288 L128 440 C139 452,152 444,151 426 L145 270 C153 257,160 242,162 227 L169 128 C171 104,160 87,144 79 Z" fill="url(#bodyGradient)"/>
-                <path d="M78 98 C62 105,52 123,48 149 L28 250 C25 267,34 274,43 264 L68 176 L85 114 Z" fill="url(#bodyGradient)"/>
-                <path d="M162 98 C178 105,188 123,192 149 L212 250 C215 267,206 274,197 264 L172 176 L155 114 Z" fill="url(#bodyGradient)"/>
-                <ellipse cx="103" cy="128" rx="19" ry="24" fill="#547963" opacity=".48"/>
-                <ellipse cx="137" cy="128" rx="19" ry="24" fill="#547963" opacity=".48"/>
-                <rect x="104" y="157" width="32" height="82" rx="15" fill="#547963" opacity=".34"/>
-                <ellipse cx="91" cy="97" rx="17" ry="11" fill="#547963" opacity=".34"/>
-                <ellipse cx="149" cy="97" rx="17" ry="11" fill="#547963" opacity=".34"/>
-                <path d="M94 281 Q109 269 120 281 Q131 269 146 281 L142 350 Q132 367 121 350 Q108 367 99 350 Z" fill="#547963" opacity=".33"/>
-              </svg>
+              <img class="muscle-illustration" src="assets/muscles.png" onerror="this.onerror=null;this.src='assets/muscles.jpg';" alt="Mišićna anatomija" />
               <button class="hotspot hs-shoulders" data-muscle="shoulders">Ramena</button>
               <button class="hotspot hs-chest active" data-muscle="chest">Prsa</button>
               <button class="hotspot hs-back" data-muscle="back">Leđa</button>
